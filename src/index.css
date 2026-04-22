@@ -1,0 +1,89 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Nunito:wght@400;600;700;800&display=swap');
+
+:root {
+  /* Pokédex palette */
+  --red: #DC0A2D;
+  --red-dark: #9C0520;
+  --red-light: #FF3D5A;
+  --yellow: #FFCB05;
+  --yellow-dark: #CC9F00;
+
+  /* UI surfaces */
+  --bg: #f0ede8;
+  --panel-bg: #ffffff;
+  --panel-border: #d8d5d0;
+  --nav-bg: var(--red);
+  --screen-rim: #2a2a2a;
+
+  /* Text */
+  --text: #1f1e1c;
+  --text-muted: #6b6870;
+  --text-on-red: #ffffff;
+
+  /* Fonts */
+  --font-pixel: 'Press Start 2P', monospace;
+  --font-body: 'Nunito', sans-serif;
+
+  /* Pokémon type colors */
+  --type-bug: #A8B820;
+  --type-dark: #705848;
+  --type-dragon: #6038F8;
+  --type-electric: #F8D030;
+  --type-fairy: #EE99AC;
+  --type-fighting: #C03028;
+  --type-fire: #F08030;
+  --type-flying: #A890F0;
+  --type-ghost: #705898;
+  --type-grass: #78C850;
+  --type-ground: #E0C068;
+  --type-ice: #98D8D8;
+  --type-normal: #A8A878;
+  --type-poison: #A040A0;
+  --type-psychic: #F85888;
+  --type-rock: #B8A038;
+  --type-steel: #B8B8D0;
+  --type-water: #6890F0;
+
+  font: 16px/1.5 var(--font-body);
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100svh;
+}
+
+#root {
+  width: 680px;
+  max-width: 100%;
+  margin: 0 auto;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  border-inline: 2px solid var(--panel-border);
+  background: var(--bg);
+
+  @media (max-width: 700px) {
+    border-inline: none;
+  }
+}
+
+h1, h2, h3 {
+  margin: 0;
+  font-family: var(--font-pixel);
+  color: var(--text);
+}
+
+p { margin: 0; }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--panel-border); border-radius: 3px; }

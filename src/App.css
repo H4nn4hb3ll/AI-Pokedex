@@ -1,0 +1,431 @@
+/* ============================================================
+   SHARED ELEMENTS
+   ============================================================ */
+
+.searchBar {
+  width: 100%;
+  padding: 12px 16px;
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+  background: var(--panel-bg);
+  border: 2px solid var(--panel-border);
+  border-radius: 8px;
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+
+  &::placeholder {
+    color: var(--text-muted);
+    font-weight: 400;
+  }
+
+  &:focus {
+    border-color: var(--red);
+    box-shadow: 0 0 0 3px rgba(220, 10, 45, 0.15);
+  }
+}
+
+.searchButton {
+  padding: 12px 24px;
+  font-family: var(--font-pixel);
+  font-size: 10px;
+  color: var(--text-on-red);
+  background: var(--red);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  letter-spacing: 0.5px;
+  transition: background 0.15s, transform 0.1s;
+
+  &:hover {
+    background: var(--red-dark);
+  }
+
+  &:active {
+    transform: scale(0.97);
+  }
+}
+
+/* ============================================================
+   LANDING PAGE
+   ============================================================ */
+
+.titleBox {
+  font-family: var(--font-pixel);
+  font-size: clamp(20px, 5vw, 36px);
+  color: var(--text-on-red);
+  background: var(--red);
+  text-align: center;
+  padding: 32px 24px 28px;
+  margin: 0;
+  letter-spacing: 2px;
+  border-bottom: 4px solid var(--red-dark);
+  /* decorative pixel light strip */
+  box-shadow: inset 0 -4px 0 rgba(0,0,0,0.2), inset 0 4px 0 rgba(255,255,255,0.1);
+  position: relative;
+
+  &::after {
+    content: '';
+    display: block;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--yellow);
+    box-shadow: 0 0 0 3px var(--yellow-dark);
+    position: absolute;
+    bottom: 14px;
+    right: 20px;
+  }
+}
+
+.landingLayout {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 40px 32px 48px;
+  align-items: stretch;
+  flex-grow: 1;
+
+  /* file input */
+  input[type='file'] {
+    font-family: var(--font-body);
+    font-size: 13px;
+    color: var(--text-muted);
+    background: var(--panel-bg);
+    border: 2px dashed var(--panel-border);
+    border-radius: 8px;
+    padding: 14px 16px;
+    cursor: pointer;
+    transition: border-color 0.15s;
+    width: 100%;
+
+    &:hover {
+      border-color: var(--red);
+    }
+  }
+
+  @media (max-width: 500px) {
+    padding: 28px 20px 36px;
+  }
+}
+
+/* ============================================================
+   SEARCH NAV BAR
+   ============================================================ */
+
+.altLayout {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 20px;
+  background: var(--red);
+  border-bottom: 3px solid var(--red-dark);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+
+  .searchBar {
+    flex: 1;
+    padding: 9px 14px;
+    font-size: 14px;
+    border-color: rgba(255,255,255,0.3);
+    background: rgba(255,255,255,0.15);
+    color: white;
+
+    &::placeholder { color: rgba(255,255,255,0.6); }
+
+    &:focus {
+      border-color: white;
+      background: rgba(255,255,255,0.25);
+      box-shadow: none;
+      color: white;
+    }
+  }
+
+  .searchButton {
+    padding: 9px 16px;
+    font-size: 8px;
+    background: rgba(0,0,0,0.2);
+    border: 2px solid rgba(255,255,255,0.3);
+    border-radius: 6px;
+    white-space: nowrap;
+
+    &:hover {
+      background: rgba(0,0,0,0.4);
+    }
+  }
+
+  input[type='file'] {
+    font-family: var(--font-body);
+    font-size: 12px;
+    color: rgba(255,255,255,0.8);
+    cursor: pointer;
+    background: transparent;
+    border: none;
+    padding: 0;
+    width: auto;
+    flex-shrink: 0;
+  }
+}
+
+.altTitleBox {
+  font-family: var(--font-pixel);
+  font-size: 11px;
+  color: white;
+  white-space: nowrap;
+  letter-spacing: 1px;
+}
+
+/* ============================================================
+   RESULTS LAYOUT
+   ============================================================ */
+
+.results.section {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: 0 16px 32px;
+  flex-grow: 1;
+}
+
+/* Pokémon name heading in Results */
+.results.section ~ h1,
+h1 + .results.section {
+  font-size: 18px;
+}
+
+/* The h1 above the results section */
+.results ~ * {}
+
+/* Targets the h1 rendered by Results */
+section > h1, div > h1:not(.titleBox) {
+  font-family: var(--font-pixel);
+  font-size: clamp(14px, 3vw, 20px);
+  text-align: center;
+  padding: 28px 16px 12px;
+  text-transform: capitalize;
+  letter-spacing: 1px;
+  color: var(--text);
+}
+
+/* ============================================================
+   POKEMON IMAGE BOX
+   ============================================================ */
+
+.imgBox {
+  margin: 16px auto 8px;
+  width: 140px;
+  height: 140px;
+  background: linear-gradient(135deg, #e8e4df 0%, #d8d4cf 100%);
+  border: 3px solid var(--panel-border);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+
+  /* Screen scanline effect */
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 3px,
+      rgba(0,0,0,0.03) 3px,
+      rgba(0,0,0,0.03) 4px
+    );
+    pointer-events: none;
+  }
+
+  img {
+    width: 120px;
+    height: 120px;
+    image-rendering: pixelated;
+  }
+}
+
+/* ============================================================
+   COLLAPSIBLE STAT PANELS
+   ============================================================ */
+
+.miscStats,
+.stats,
+.tmMoveSets,
+.tutorMoves,
+.levelUpMoves,
+.typeEffectiveness {
+  background: var(--panel-bg);
+  border: 2px solid var(--panel-border);
+  border-radius: 10px;
+  margin-top: 10px;
+  overflow: hidden;
+
+  h2 {
+    font-family: var(--font-pixel);
+    font-size: 10px;
+    color: var(--text);
+    padding: 14px 18px;
+    margin: 0;
+    cursor: pointer;
+    user-select: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    letter-spacing: 0.5px;
+    background: var(--panel-bg);
+    transition: background 0.15s;
+
+    &::after {
+      content: '▶';
+      font-size: 8px;
+      color: var(--red);
+    }
+
+    &:hover {
+      background: #faf8f5;
+    }
+  }
+
+  /* Content inside panels */
+  > div, > * {
+    padding: 4px 18px 14px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+    border-top: 2px solid var(--bg);
+    line-height: 2;
+  }
+}
+
+/* ============================================================
+   MISC STATS CONTENT
+   ============================================================ */
+
+.types,
+.abilities,
+.breeding {
+  margin-bottom: 4px;
+  font-size: 14px;
+
+  > div {
+    display: inline-block;
+    background: var(--bg);
+    border: 1px solid var(--panel-border);
+    border-radius: 6px;
+    padding: 2px 10px;
+    margin: 2px 4px 2px 0;
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: capitalize;
+  }
+}
+
+/* ============================================================
+   GENERATION SELECT
+   ============================================================ */
+
+.generationSelect {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 18px 4px !important;
+  border-top: none !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+
+  label {
+    font-family: var(--font-pixel);
+    font-size: 8px;
+    color: var(--text-muted);
+  }
+
+  select {
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text);
+    background: var(--bg);
+    border: 2px solid var(--panel-border);
+    border-radius: 6px;
+    padding: 4px 10px;
+    cursor: pointer;
+    outline: none;
+    transition: border-color 0.15s;
+
+    &:focus { border-color: var(--red); }
+  }
+}
+
+/* ============================================================
+   TYPE EFFECTIVENESS
+   ============================================================ */
+
+.weakValues,
+.resistValues,
+.immuneValues {
+  h3 {
+    font-family: var(--font-pixel);
+    font-size: 8px;
+    color: var(--text-muted);
+    margin: 8px 0 6px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 0 !important;
+  border-top: none !important;
+  align-items: flex-start;
+  flex-direction: column;
+
+  /* type badge */
+  > div:not(h3) {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 20px;
+    color: #fff;
+    text-transform: capitalize;
+    letter-spacing: 0.3px;
+  }
+}
+
+/* Wrap both the h3 and badges in a row layout */
+.weakValues > *,
+.resistValues > *,
+.immuneValues > * {
+  flex-shrink: 0;
+}
+
+.weakValues { flex-direction: row; flex-wrap: wrap; align-items: center; }
+.resistValues { flex-direction: row; flex-wrap: wrap; align-items: center; }
+.immuneValues { flex-direction: row; flex-wrap: wrap; align-items: center; }
+
+/* Type badge colors — applied by JS via className */
+.type-bug      { background: var(--type-bug); }
+.type-dark     { background: var(--type-dark); }
+.type-dragon   { background: var(--type-dragon); }
+.type-electric { background: var(--type-electric); color: #3a3000 !important; }
+.type-fairy    { background: var(--type-fairy); color: #4a1030 !important; }
+.type-fighting { background: var(--type-fighting); }
+.type-fire     { background: var(--type-fire); }
+.type-flying   { background: var(--type-flying); color: #2a1060 !important; }
+.type-ghost    { background: var(--type-ghost); }
+.type-grass    { background: var(--type-grass); color: #1a3a00 !important; }
+.type-ground   { background: var(--type-ground); color: #4a3000 !important; }
+.type-ice      { background: var(--type-ice); color: #002a3a !important; }
+.type-normal   { background: var(--type-normal); }
+.type-poison   { background: var(--type-poison); }
+.type-psychic  { background: var(--type-psychic); }
+.type-rock     { background: var(--type-rock); }
+.type-steel    { background: var(--type-steel); color: #2a2a40 !important; }
+.type-water    { background: var(--type-water); }
