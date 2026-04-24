@@ -13,6 +13,7 @@ dist-ssr
 *.local
 
 PokemonData
+public
 
 # Editor directories and files
 .vscode/*

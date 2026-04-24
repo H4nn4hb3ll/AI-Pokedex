@@ -26,7 +26,7 @@ from flask_cors import CORS
 # uses 224x224 input
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 LOOKUP_FILE = os.path.join(BASE_DIR, "PokemonData", "PokemonLookup.txt")
-SPRITES_DIR = os.path.join(BASE_DIR, "PokemonData", "red-blue")
+SPRITES_DIR = os.path.join(BASE_DIR, "PokemonData")
 IMAGE_SIZE = (224, 224)
 
 #Creates a pretrained image AI model that takes a resized picture and turns it into numbers describing what it looks like
@@ -75,11 +75,13 @@ def compareImageVectors(imgVector1, imgVector2):
 #uses pokedex above to reference so we can change the numbered images into lookup information
 def createPokemonSpriteDatabase(pokemonSpritesDirectoryPath):
     pokemonDatabase = []
+    number = 0
 
     #loop through files, add each number to a list
     for game in os.listdir(pokemonSpritesDirectoryPath):
         gamePath = os.path.join(pokemonSpritesDirectoryPath, game) #join the current path to each game
         for filename in os.listdir(gamePath):
+            number += 1
                 
             #extract number, filename, path, and embedding from the file. path and embedding makes each entry unique
             if not filename.lower().endswith(".png"): continue #only PNG files
@@ -100,6 +102,8 @@ def createPokemonSpriteDatabase(pokemonSpritesDirectoryPath):
                 "path": curPokemonFullImagePath,
                 "embedding": embedding
             })
+
+            print(f"processed {number} images")
     return pokemonDatabase
 
 #takes the uploaded image, pokemon database, and returns prediction as database record
